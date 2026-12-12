@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Hello, world!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #f4f5ff;
+      background:
+        radial-gradient(ellipse at 18% 15%, rgba(89, 73, 220, .25), transparent 38%),
+        radial-gradient(ellipse at 82% 84%, rgba(24, 195, 187, .18), transparent 35%),
+        #0b1020;
+    }
+
+    body::before, body::after {
+      position: fixed;
+      z-index: -1;
+      width: 34rem;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      content: "";
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    body::before { top: -21rem; left: -12rem; }
+    body::after { right: -15rem; bottom: -24rem; width: 44rem; animation-delay: -8s; }
+
+    main {
+      width: min(90vw, 720px);
+      padding: clamp(2.25rem, 7vw, 5rem);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .105), rgba(255, 255, 255, .035));
+      box-shadow: 0 32px 100px rgba(0, 0, 0, .42), inset 0 1px rgba(255, 255, 255, .12);
+      backdrop-filter: blur(18px);
+      animation: arrive .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin: 0 0 1.5rem;
+      padding: .55rem .9rem;
+      color: #b8c5ff;
+      border: 1px solid rgba(166, 180, 255, .2);
+      border-radius: 999px;
+      background: rgba(98, 116, 255, .1);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .spark { color: #91f2e5; font-size: 1rem; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 10vw, 6.4rem);
+      font-weight: 760;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    h1 span {
+      display: block;
+      padding: .08em .05em .17em;
+      color: transparent;
+      background: linear-gradient(100deg, #a9a1ff 10%, #e1baff 48%, #88f1dc 95%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .message {
+      max-width: 34rem;
+      margin: 1.5rem auto 0;
+      color: #aab2cc;
+      font-size: clamp(1rem, 2.5vw, 1.12rem);
+      line-height: 1.75;
+    }
+
+    .rule {
+      width: 3.5rem;
+      height: 3px;
+      margin: 2.25rem auto 1.25rem;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #a99bff, #7de5d5);
+    }
+
+    footer { color: #77809e; font-size: .82rem; letter-spacing: .04em; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) rotate(0); }
+      to { transform: translate3d(28px, 20px, 0) rotate(12deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> A little beginning</p>
+    <h1>Hello,<span>world!</span></h1>
+    <p class="message">Every great idea starts with a first line.<br>Here’s to whatever comes next.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <footer>Made with a little bit of magic</footer>
+  </main>
+</body>
+</html>
